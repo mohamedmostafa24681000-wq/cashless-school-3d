@@ -48,13 +48,15 @@ button{font:inherit;color:inherit}
 .slide.jade{background:linear-gradient(150deg,var(--jade-deep) 0%,var(--jade) 58%,#116a51 100%);color:var(--cream)}
 .slide.jade::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(120% 90% at 12% 0%,rgba(255,255,255,.10),transparent 60%)}
-.inner{width:min(1560px,100%);max-height:100%;transform-style:preserve-3d}
+.inner{width:min(1560px,100%);height:100%;max-height:100%;display:flex;flex-direction:column;justify-content:center;transform-style:preserve-3d}
+.inner.split{display:grid;align-items:center}
+.inner.narrow{width:min(1500px,66%)}
 
 /* ---------- typography ---------- */
 .kicker{font-size:clamp(10.5px,.8vw,14px);letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:var(--jade);margin:0 0 clamp(10px,1.4vh,18px)}
 .jade .kicker{color:#b9dccd}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(38px,5.4vw,86px);line-height:.95;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(40px,5.9vw,98px);line-height:.95;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
 h2{font-size:clamp(30px,3.9vw,62px);line-height:1;letter-spacing:-.032em;font-weight:800;text-wrap:balance}
 h3{font-size:clamp(16px,1.32vw,23px);line-height:1.16;letter-spacing:-.018em;font-weight:700}
 p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
@@ -124,6 +126,21 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 @keyframes veil{0%{clip-path:inset(0 100% 0 0);opacity:1}42%{clip-path:inset(0 0 0 0);opacity:1}58%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 100%);opacity:1}}
 @keyframes vin{to{opacity:1;transform:none}}
 
+/* ---------- floating 3D card stack ---------- */
+.deck3d{position:absolute;right:clamp(16px,7vw,140px);top:50%;width:min(26vw,380px);aspect-ratio:3/4;
+  transform:translateY(-50%);transform-style:preserve-3d;pointer-events:none;z-index:0}
+.deck3d i{position:absolute;inset:0;border-radius:20px;display:block;
+  border:1px solid rgba(255,255,255,.20);background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.02));
+  box-shadow:0 30px 60px -40px rgba(0,0,0,.5);transform-style:preserve-3d}
+.deck3d i:nth-child(1){transform:translate3d(0,0,-120px) rotateY(-16deg) rotateX(4deg);opacity:.55}
+.deck3d i:nth-child(2){transform:translate3d(-18px,14px,-40px) rotateY(-14deg) rotateX(3deg);opacity:.75}
+.deck3d i:nth-child(3){transform:rotateY(-12deg) rotateX(2deg);
+  background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.05));animation:float3d 9s ease-in-out infinite alternate}
+.deck3d.cream i{border-color:rgba(15,92,70,.16);background:linear-gradient(155deg,rgba(15,92,70,.07),rgba(15,92,70,.02));box-shadow:0 30px 60px -40px rgba(18,22,27,.35)}
+.deck3d.cream i:nth-child(3){background:linear-gradient(155deg,rgba(15,92,70,.13),rgba(15,92,70,.03))}
+@keyframes float3d{from{transform:translate3d(0,0,0) rotateY(-12deg) rotateX(2deg)}to{transform:translate3d(0,-16px,26px) rotateY(-9deg) rotateX(1deg)}}
+@media (max-width:860px){.deck3d{display:none}.inner.narrow{width:100%}}
+
 /* Schoolday 3D deck — content layouts */
 .grid{display:grid;gap:clamp(9px,1.05vw,18px)}
 .cols-2{grid-template-columns:repeat(2,1fr)}
@@ -131,6 +148,7 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 .cols-4{grid-template-columns:repeat(4,1fr)}
 .split{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(16px,2.6vw,50px);align-items:center}
 .split.rev{grid-template-columns:.88fr 1.12fr}
+.split.media{grid-template-columns:.95fr 1.05fr;gap:clamp(14px,2vw,34px)}
 .stack>*+*{margin-top:clamp(10px,1.5vh,20px)}
 .mt{margin-top:clamp(12px,1.8vh,24px)}
 .mt-s{margin-top:clamp(8px,1.1vh,14px)}
@@ -161,9 +179,9 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 .chapter .big{font-size:clamp(92px,15vw,230px);line-height:.7;font-weight:800;letter-spacing:-.06em;color:rgba(15,92,70,.13)}
 .sect{display:grid;gap:clamp(10px,2vh,26px)}
 .sect .top{display:flex;align-items:flex-end;gap:clamp(14px,2.4vw,34px)}
-.sect .sn{font-size:clamp(74px,10vw,150px);line-height:.74;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.26)}
-.sect h2{font-size:clamp(34px,4.6vw,76px)}
-.qline{display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;border-radius:10px;
+.sect .sn{font-size:clamp(84px,11.5vw,176px);line-height:.74;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.26)}
+.sect h2{font-size:clamp(38px,5.2vw,86px)}
+.qline{display:inline-flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;border-radius:10px;
   background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);font-size:clamp(12px,.9vw,16px);color:#d9ece3}
 .qline b{color:#fff;font-weight:750}
 
@@ -195,10 +213,10 @@ table.tbl{width:100%;border-collapse:collapse}
 .shot .cap{font-size:clamp(9.5px,.68vw,11px);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);
   padding:8px 12px;border-top:1px solid var(--line2);background:#fff}
 .shots2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,18px);align-items:start}
-.shots2 .shot img{max-height:44vh;object-fit:cover;object-position:top center}
+.shots2 .shot img{max-height:52vh;object-fit:cover;object-position:top center}
 
 /* handover ribbon */
-.handover{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(12px,2.2vh,24px);
+.handover{display:inline-flex;width:fit-content;align-self:flex-start;align-items:center;gap:12px;margin-top:clamp(12px,2.2vh,24px);
   padding:9px 16px;border-radius:999px;background:rgba(15,92,70,.07);border:1px solid rgba(15,92,70,.2)}
 .handover .hl{font-size:clamp(9.5px,.68vw,11px);letter-spacing:.16em;text-transform:uppercase;color:var(--jade);font-weight:800}
 .handover b{font-size:clamp(12px,.92vw,16px);font-weight:750}
@@ -271,7 +289,8 @@ table.tbl{width:100%;border-collapse:collapse}
   <div class="bg" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="rule a"></i><i class="rule b"></i></div>
   <div class="stage" id="stage">
 <section class="slide jade" data-sec="1" data-gate="1">
-  <div class="inner">
+  <div class="deck3d" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="inner narrow">
     <div class="kicker r" style="--i:0">Challenge 2 · Unit 2 · Cashless society</div>
     <h1 class="r" style="--i:1">Can you design a<br>cashless school?</h1>
     <p class="lede mt r" style="--i:2">Schoolday: a working prototype of a digital payment system for school food, school supplies and activities.</p>
@@ -370,7 +389,8 @@ Forty seconds on this slide, and it is the handoff to speaker two.</div>
 </section>
 
 <section class="slide jade" data-sec="2" data-gate="2">
-  <div class="inner sect">
+  <div class="deck3d" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="inner sect narrow">
     <div class="top r" style="--i:0"><div class="sn">02</div><h2>The idea</h2></div>
     <p class="lede r" style="--i:1">One account per student, one till, one statement.</p>
     <div class="qline r" style="--i:2"><b>Q2</b> How will your payment system work? <b>Q3</b> Will students use QR codes, cards, or an app?</div>
@@ -458,7 +478,7 @@ Forty seconds.</div>
 </section>
 
 <section class="slide" data-sec="2">
-  <div class="inner split">
+  <div class="inner split media">
     <div>
       <div class="kicker r" style="--i:0">The student's side</div>
       <h2 class="r" style="--i:1">A real account, not a card</h2>
@@ -549,7 +569,8 @@ Twenty seconds.</div>
 </section>
 
 <section class="slide jade" data-sec="3" data-gate="3">
-  <div class="inner sect">
+  <div class="deck3d" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="inner sect narrow">
     <div class="top r" style="--i:0"><div class="sn">03</div><h2>Security, and no internet</h2></div>
     <p class="lede r" style="--i:1">The two questions a panel should press on, answered honestly.</p>
     <div class="qline r" style="--i:2"><b>Q5</b> How will you protect students' money and information? <b>Q6</b> What happens if the internet stops working?</div>
@@ -586,7 +607,7 @@ Fifty seconds.</div>
 </section>
 
 <section class="slide" data-sec="3">
-  <div class="inner split">
+  <div class="inner split media">
     <div>
       <div class="kicker r" style="--i:0">Guiding question 6</div>
       <h2 class="r" style="--i:1">When the internet stops working</h2>
@@ -611,7 +632,8 @@ Fifty seconds.</div>
 </section>
 
 <section class="slide jade" data-sec="4" data-gate="4">
-  <div class="inner sect">
+  <div class="deck3d" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="inner sect narrow">
     <div class="top r" style="--i:0"><div class="sn">04</div><h2>Live demo and the tools</h2></div>
     <p class="lede r" style="--i:1">A student pays. Then the internet goes away and it still works.</p>
     <div class="qline r" style="--i:2"><b>Q4</b> What programming tools could you use?</div>
@@ -882,4 +904,4 @@ Then stay quiet and let the panel ask. If a question is about something one of y
 
 </script>
 </body>
-                             </html>
+</html>
