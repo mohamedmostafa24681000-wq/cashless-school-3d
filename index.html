@@ -128,17 +128,17 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 
 /* ---------- floating 3D card stack ---------- */
 .deck3d{position:absolute;right:clamp(16px,7vw,140px);top:50%;width:min(26vw,380px);aspect-ratio:3/4;
-  transform:translateY(-50%);transform-style:preserve-3d;pointer-events:none;z-index:0}
+  transform:translateY(-50%);pointer-events:none;z-index:0}
 .deck3d i{position:absolute;inset:0;border-radius:20px;display:block;
   border:1px solid rgba(255,255,255,.20);background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.02));
   box-shadow:0 30px 60px -40px rgba(0,0,0,.5);transform-style:preserve-3d}
-.deck3d i:nth-child(1){transform:translate3d(26px,0,-110px) rotateY(-14deg);opacity:.45}
-.deck3d i:nth-child(2){transform:translate3d(13px,0,-55px) rotateY(-14deg);opacity:.7}
-.deck3d i:nth-child(3){transform:rotateY(-14deg);
+.deck3d i:nth-child(1){transform:translate(-34px,22px);opacity:.32}
+.deck3d i:nth-child(2){transform:translate(-17px,11px);opacity:.55}
+.deck3d i:nth-child(3){transform:none;
   background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.05));animation:float3d 9s ease-in-out infinite alternate}
 .deck3d.cream i{border-color:rgba(15,92,70,.16);background:linear-gradient(155deg,rgba(15,92,70,.07),rgba(15,92,70,.02));box-shadow:0 30px 60px -40px rgba(18,22,27,.35)}
 .deck3d.cream i:nth-child(3){background:linear-gradient(155deg,rgba(15,92,70,.13),rgba(15,92,70,.03))}
-@keyframes float3d{from{transform:rotateY(-14deg) translate3d(0,0,0)}to{transform:rotateY(-14deg) translate3d(0,-14px,22px)}}
+@keyframes float3d{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 @media (max-width:860px){.deck3d{display:none}.inner.narrow{width:100%}}
 
 /* Schoolday 3D deck — content layouts */
@@ -177,7 +177,7 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 /* chapter + section cards */
 .chapter{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,4vw,70px);align-items:center}
 .chapter .big{font-size:clamp(92px,15vw,230px);line-height:.7;font-weight:800;letter-spacing:-.06em;color:rgba(15,92,70,.13)}
-.sect{display:grid;gap:clamp(10px,2vh,26px)}
+.sect{display:grid;align-content:center;justify-items:start;gap:clamp(10px,2vh,26px)}
 .sect .top{display:flex;align-items:flex-end;gap:clamp(14px,2.4vw,34px)}
 .sect .sn{font-size:clamp(84px,11.5vw,176px);line-height:.74;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.26)}
 .sect h2{font-size:clamp(38px,5.2vw,86px)}
@@ -906,4 +906,4 @@ Then stay quiet and let the panel ask. If a question is about something one of y
 
 </script>
 </body>
-                                             </html>
+        </html>
