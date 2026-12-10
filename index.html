@@ -127,7 +127,7 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 @keyframes vin{to{opacity:1;transform:none}}
 
 /* ---------- floating 3D card stack ---------- */
-.deck3d{position:absolute;right:clamp(16px,7vw,140px);top:50%;width:min(26vw,380px);aspect-ratio:3/4;
+.deck3d{position:absolute;right:clamp(12px,3.5vw,70px);top:50%;width:min(21vw,320px);aspect-ratio:3/4;
   transform:translateY(-50%);pointer-events:none;z-index:0}
 .deck3d i{position:absolute;inset:0;border-radius:20px;display:block;
   border:1px solid rgba(255,255,255,.20);background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.02));
@@ -140,6 +140,22 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 .deck3d.cream i:nth-child(3){background:linear-gradient(155deg,rgba(15,92,70,.13),rgba(15,92,70,.03))}
 @keyframes float3d{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 @media (max-width:860px){.deck3d{display:none}.inner.narrow{width:100%}}
+
+/* ---------- phone: bottom bar on two clean rows ---------- */
+@media (max-width:640px){
+  .bar{height:auto;min-height:52px;flex-wrap:wrap;gap:8px 8px;padding:9px clamp(10px,3vw,16px) 11px}
+  .who{order:1;flex:1 1 auto;min-width:0;font-size:9.5px;letter-spacing:.1em}
+  .who b{font-size:11px}
+  .count{order:2;flex:none;white-space:nowrap;font-size:11px}
+  .spacer{order:3;flex:0 0 100%;height:0}
+  .bar .nav[data-act="prev"]{order:4}
+  .bar .nav[data-act="next"]{order:5}
+  .bar .nav[data-act="notes"]{order:6}
+  .bar .nav[data-act="full"]{order:7}
+  .nav{height:36px;padding:0 12px;font-size:11px;gap:6px}
+  .pills{display:none}
+  .slide{padding-bottom:104px}
+}
 
 /* Schoolday 3D deck — content layouts */
 .grid{display:grid;gap:clamp(9px,1.05vw,18px)}
@@ -180,7 +196,7 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 .sect{display:grid;align-content:center;justify-items:start;gap:clamp(10px,2vh,26px)}
 .sect .top{display:flex;align-items:flex-end;gap:clamp(14px,2.4vw,34px)}
 .sect .sn{font-size:clamp(84px,11.5vw,176px);line-height:.74;font-weight:800;letter-spacing:-.05em;color:rgba(255,255,255,.26)}
-.sect h2{font-size:clamp(38px,5.2vw,86px)}
+.sect h2{font-size:clamp(38px,5.2vw,86px);max-width:min(100%,900px)}
 .qline{display:inline-flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:8px 14px;border-radius:10px;
   background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);font-size:clamp(12px,.9vw,16px);color:#d9ece3}
 .qline b{color:#fff;font-weight:750}
@@ -906,4 +922,4 @@ Then stay quiet and let the panel ask. If a question is about something one of y
 
 </script>
 </body>
-        </html>
+                                      </html>
