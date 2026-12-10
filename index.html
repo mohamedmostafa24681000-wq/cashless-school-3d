@@ -132,13 +132,13 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 .deck3d i{position:absolute;inset:0;border-radius:20px;display:block;
   border:1px solid rgba(255,255,255,.20);background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.02));
   box-shadow:0 30px 60px -40px rgba(0,0,0,.5);transform-style:preserve-3d}
-.deck3d i:nth-child(1){transform:translate3d(0,0,-120px) rotateY(-16deg) rotateX(4deg);opacity:.55}
-.deck3d i:nth-child(2){transform:translate3d(-18px,14px,-40px) rotateY(-14deg) rotateX(3deg);opacity:.75}
-.deck3d i:nth-child(3){transform:rotateY(-12deg) rotateX(2deg);
+.deck3d i:nth-child(1){transform:translate3d(26px,0,-110px) rotateY(-14deg);opacity:.45}
+.deck3d i:nth-child(2){transform:translate3d(13px,0,-55px) rotateY(-14deg);opacity:.7}
+.deck3d i:nth-child(3){transform:rotateY(-14deg);
   background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.05));animation:float3d 9s ease-in-out infinite alternate}
 .deck3d.cream i{border-color:rgba(15,92,70,.16);background:linear-gradient(155deg,rgba(15,92,70,.07),rgba(15,92,70,.02));box-shadow:0 30px 60px -40px rgba(18,22,27,.35)}
 .deck3d.cream i:nth-child(3){background:linear-gradient(155deg,rgba(15,92,70,.13),rgba(15,92,70,.03))}
-@keyframes float3d{from{transform:translate3d(0,0,0) rotateY(-12deg) rotateX(2deg)}to{transform:translate3d(0,-16px,26px) rotateY(-9deg) rotateX(1deg)}}
+@keyframes float3d{from{transform:rotateY(-14deg) translate3d(0,0,0)}to{transform:rotateY(-14deg) translate3d(0,-14px,22px)}}
 @media (max-width:860px){.deck3d{display:none}.inner.narrow{width:100%}}
 
 /* Schoolday 3D deck — content layouts */
@@ -221,6 +221,8 @@ table.tbl{width:100%;border-collapse:collapse}
 .handover .hl{font-size:clamp(9.5px,.68vw,11px);letter-spacing:.16em;text-transform:uppercase;color:var(--jade);font-weight:800}
 .handover b{font-size:clamp(12px,.92vw,16px);font-weight:750}
 .jade .handover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24)}
+.sect .handover{justify-self:start;max-width:min(760px,100%)}
+.sect .qline{justify-self:start;max-width:min(1180px,100%)}
 .jade .handover .hl{color:#bfe0d1} .jade .handover b{color:#fff}
 
 /* closing */
@@ -904,4 +906,4 @@ Then stay quiet and let the panel ask. If a question is about something one of y
 
 </script>
 </body>
-</html>
+                                             </html>
