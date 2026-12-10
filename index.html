@@ -144,7 +144,8 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
 /* ---------- phone: bottom bar on two clean rows ---------- */
 @media (max-width:640px){
   .bar{height:auto;min-height:52px;flex-wrap:wrap;gap:8px 8px;padding:9px clamp(10px,3vw,16px) 11px}
-  .who{order:1;flex:1 1 auto;min-width:0;font-size:9.5px;letter-spacing:.1em}
+  .who{order:1;flex:1 1 auto;min-width:0;font-size:10px;letter-spacing:.06em;overflow:visible;text-overflow:clip}
+  .who .wpre{display:none}
   .who b{font-size:11px}
   .count{order:2;flex:none;white-space:nowrap;font-size:11px}
   .spacer{order:3;flex:0 0 100%;height:0}
@@ -154,7 +155,8 @@ p{font-size:clamp(14.5px,1.06vw,20px);line-height:1.42;color:var(--ink2)}
   .bar .nav[data-act="full"]{order:7}
   .nav{height:36px;padding:0 12px;font-size:11px;gap:6px}
   .pills{display:none}
-  .slide{padding-bottom:104px}
+  .slide{padding-bottom:104px;overflow-y:auto;align-items:start}
+  .inner{height:auto;padding-top:clamp(18px,3vh,40px)}
 }
 
 /* Schoolday 3D deck — content layouts */
@@ -812,7 +814,7 @@ Then stay quiet and let the panel ask. If a question is about something one of y
     var done = steps[i].length ? s/steps[i].length : 1;
     countEl.textContent = (i+1) + ' / ' + n;
     track.style.transform = 'scaleX(' + Math.min(1,(i + Math.min(done,1))/n) + ')';
-    whoEl.innerHTML = 'Section ' + sec + ' of 4 &nbsp;·&nbsp; <b>' + SECTIONS[sec-1] + '</b>';
+    whoEl.innerHTML = '<span class="wpre">Section ' + sec + ' of 4 &nbsp;·&nbsp;</span><b>' + SECTIONS[sec-1] + '</b>';
     deck.classList.toggle('on-jade', slides[i].classList.contains('jade'));
     prevBtn.disabled = (i === 0 && s === 0);
     var atEnd = (i === n-1 && s >= steps[i].length);
@@ -922,4 +924,4 @@ Then stay quiet and let the panel ask. If a question is about something one of y
 
 </script>
 </body>
-                                      </html>
+       </html>
